@@ -1,0 +1,40 @@
+============================================================
+Coolify Upgrade Log
+Started: 2026-02-18 00:00:03
+Target Version: 4.0.0-beta.463
+Helper Version: 1.0.12
+Registry URL: ghcr.io
+============================================================
+
+============================================================
+[2026-02-18 00:00:03] Step 1/6: Downloading configuration files
+============================================================
+[2026-02-18 00:00:03] Downloading docker-compose.yml from https://cdn.coollabs.io/coolify/docker-compose.yml
+[2026-02-18 00:00:03] Downloading docker-compose.prod.yml from https://cdn.coollabs.io/coolify/docker-compose.prod.yml
+[2026-02-18 00:00:03] Downloading .env.production from https://cdn.coollabs.io/coolify/.env.production
+[2026-02-18 00:00:03] Configuration files downloaded successfully
+[2026-02-18 00:00:03] Extracting all images from docker-compose configuration...
+[2026-02-18 00:00:04] Images to pull:
+[2026-02-18 00:00:04]   - ghcr.io/coollabsio/coolify:4.0.0-beta.463
+[2026-02-18 00:00:04]   - ghcr.io/coollabsio/coolify-realtime:1.0.10
+[2026-02-18 00:00:04]   - postgres:15-alpine
+[2026-02-18 00:00:04]   - redis:7-alpine
+[2026-02-18 00:00:04] Creating backup of .env file to .env-2026-02-18-00-00-03
+[2026-02-18 00:00:04] Backup created: /data/coolify/source/.env-2026-02-18-00-00-03
+
+============================================================
+[2026-02-18 00:00:04] Step 2/6: Updating environment configuration
+============================================================
+[2026-02-18 00:00:04] Merging .env.production values into .env
+[2026-02-18 00:00:04] Environment file merged successfully
+[2026-02-18 00:00:04] Checking environment variables...
+[2026-02-18 00:00:04] Environment variables check complete
+[2026-02-18 00:00:04] Checking Docker network 'coolify'...
+[2026-02-18 00:00:04] Network 'coolify' already exists
+
+============================================================
+[2026-02-18 00:00:04] Step 3/6: Pulling Docker images
+============================================================
+[2026-02-18 00:00:04] Pulling image: ghcr.io/coollabsio/coolify-helper:1.0.12
+Error response from daemon: unable to lease content: lease does not exist: not found
+[2026-02-18 00:00:08] ERROR: Failed to pull ghcr.io/coollabsio/coolify-helper:1.0.12

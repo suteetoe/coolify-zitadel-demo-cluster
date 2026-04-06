@@ -1,0 +1,427 @@
+============================================================
+Coolify Upgrade Log
+Started: 2026-01-06 08:47:06
+Target Version: 4.0.0-beta.460
+Helper Version: 1.0.12
+Registry URL: ghcr.io
+============================================================
+
+============================================================
+[2026-01-06 08:47:06] Step 1/6: Downloading configuration files
+============================================================
+[2026-01-06 08:47:06] Downloading docker-compose.yml from https://cdn.coollabs.io/coolify/docker-compose.yml
+[2026-01-06 08:47:06] Downloading docker-compose.prod.yml from https://cdn.coollabs.io/coolify/docker-compose.prod.yml
+[2026-01-06 08:47:06] Downloading .env.production from https://cdn.coollabs.io/coolify/.env.production
+[2026-01-06 08:47:06] Configuration files downloaded successfully
+[2026-01-06 08:47:06] Extracting all images from docker-compose configuration...
+[2026-01-06 08:47:06] Images to pull:
+[2026-01-06 08:47:06]   - ghcr.io/coollabsio/coolify:4.0.0-beta.460
+[2026-01-06 08:47:06]   - ghcr.io/coollabsio/coolify-realtime:1.0.10
+[2026-01-06 08:47:06]   - postgres:15-alpine
+[2026-01-06 08:47:06]   - redis:7-alpine
+
+============================================================
+[2026-01-06 08:47:06] Step 2/6: Updating environment configuration
+============================================================
+[2026-01-06 08:47:06] Merging .env.production values into .env
+[2026-01-06 08:47:06] Environment file merged successfully
+[2026-01-06 08:47:06] Checking environment variables...
+[2026-01-06 08:47:06] Environment variables check complete
+[2026-01-06 08:47:06] Checking Docker network 'coolify'...
+[2026-01-06 08:47:06] Network 'coolify' does not exist, creating...
+[2026-01-06 08:47:07] Network 'coolify' created with IPv6 support
+
+============================================================
+[2026-01-06 08:47:07] Step 3/6: Pulling Docker images
+============================================================
+[2026-01-06 08:47:07] Pulling image: ghcr.io/coollabsio/coolify-helper:1.0.12
+1.0.12: Pulling from coollabsio/coolify-helper
+4f4fb700ef54: Pulling fs layer
+c2fe130f4aab: Pulling fs layer
+bd58039acebb: Pulling fs layer
+8e1bdb02227a: Pulling fs layer
+6fa65730be30: Pulling fs layer
+a0a0ce613eba: Pulling fs layer
+e0ca14f7ea59: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Download complete
+8e1bdb02227a: Download complete
+e0ca14f7ea59: Download complete
+c2fe130f4aab: Download complete
+a0a0ce613eba: Download complete
+e0ca14f7ea59: Pull complete
+c2fe130f4aab: Pull complete
+bd58039acebb: Download complete
+8e1bdb02227a: Pull complete
+bd58039acebb: Pull complete
+6fa65730be30: Download complete
+6fa65730be30: Pull complete
+4f4fb700ef54: Pull complete
+a0a0ce613eba: Pull complete
+Digest: sha256:aa6d39275d4a5ca505504cc45786f83b9c135b11c4da6643b9d84f5cacec1e08
+Status: Downloaded newer image for ghcr.io/coollabsio/coolify-helper:1.0.12
+ghcr.io/coollabsio/coolify-helper:1.0.12
+[2026-01-06 08:47:11] Successfully pulled ghcr.io/coollabsio/coolify-helper:1.0.12
+[2026-01-06 08:47:11] Pulling image: ghcr.io/coollabsio/coolify:4.0.0-beta.460
+4.0.0-beta.460: Pulling from coollabsio/coolify
+4f4fb700ef54: Pulling fs layer
+142d696689e7: Pulling fs layer
+dcad02b46b4e: Pulling fs layer
+f7c97b46d110: Pulling fs layer
+5bc0874055d4: Pulling fs layer
+27a97a37930c: Pulling fs layer
+32333c7bf7d0: Pulling fs layer
+579288647e02: Pulling fs layer
+4f95e0badb1a: Pulling fs layer
+cc84a25bda7c: Pulling fs layer
+571e3b814d77: Pulling fs layer
+c7cdcbd8ef98: Pulling fs layer
+f3213cc5f7c6: Pulling fs layer
+f63624fbf911: Pulling fs layer
+162335ee132a: Pulling fs layer
+e71c3fcf1624: Pulling fs layer
+eb26bb8d56e7: Pulling fs layer
+14fae40292b7: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+bbcf1a10a375: Pulling fs layer
+677189f5aa38: Pulling fs layer
+0c1b04f5a4b6: Pulling fs layer
+e8041d717c73: Pulling fs layer
+8863dfea5b9f: Pulling fs layer
+45cae025c634: Pulling fs layer
+3c85b94ad7ea: Pulling fs layer
+15c169661194: Pulling fs layer
+2753737b61bd: Pulling fs layer
+b3366f124db2: Pulling fs layer
+bdf8841cc16a: Pulling fs layer
+38653a409fe2: Pulling fs layer
+e02a640e51b2: Pulling fs layer
+eb8b9324bf72: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+de9821b612b1: Pulling fs layer
+6b59a28fa201: Pulling fs layer
+d6b7506f835a: Pulling fs layer
+e358ef03f2d2: Pulling fs layer
+49285d4fee91: Pulling fs layer
+63fa129a3531: Pulling fs layer
+dcd8dfc006e2: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+9a448603d914: Pulling fs layer
+2ed527323906: Pulling fs layer
+72935cd83dc8: Pulling fs layer
+f3ab37d81e2b: Pulling fs layer
+a3b42a0dfc50: Pulling fs layer
+fe71f046cc47: Pulling fs layer
+401d573ba511: Pulling fs layer
+011bf6d0c5aa: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b67a49c2cf48: Pulling fs layer
+007b10dec016: Pulling fs layer
+52c1112be46f: Pulling fs layer
+5d39c4eff238: Pulling fs layer
+2773bd91bfeb: Pulling fs layer
+c0f2899e0c9c: Pulling fs layer
+630aecade5b0: Pulling fs layer
+d0008f5362ca: Pulling fs layer
+266f324cf54e: Pulling fs layer
+4f4fb700ef54: Already exists
+38653a409fe2: Download complete
+32333c7bf7d0: Download complete
+f63624fbf911: Download complete
+142d696689e7: Download complete
+f7c97b46d110: Download complete
+dcad02b46b4e: Download complete
+27a97a37930c: Download complete
+579288647e02: Download complete
+14fae40292b7: Download complete
+0c1b04f5a4b6: Download complete
+45cae025c634: Download complete
+2753737b61bd: Download complete
+b3366f124db2: Download complete
+e8041d717c73: Download complete
+5bc0874055d4: Download complete
+f3213cc5f7c6: Download complete
+eb8b9324bf72: Download complete
+eb26bb8d56e7: Download complete
+e358ef03f2d2: Download complete
+bdf8841cc16a: Download complete
+6b59a28fa201: Download complete
+401d573ba511: Download complete
+e71c3fcf1624: Download complete
+bbcf1a10a375: Download complete
+fe71f046cc47: Download complete
+cc84a25bda7c: Download complete
+a3b42a0dfc50: Download complete
+49285d4fee91: Download complete
+011bf6d0c5aa: Download complete
+8863dfea5b9f: Download complete
+2773bd91bfeb: Download complete
+9a448603d914: Download complete
+de9821b612b1: Download complete
+c0f2899e0c9c: Download complete
+266f324cf54e: Download complete
+b67a49c2cf48: Download complete
+e02a640e51b2: Download complete
+2ed527323906: Download complete
+630aecade5b0: Download complete
+15c169661194: Download complete
+52c1112be46f: Download complete
+dcd8dfc006e2: Download complete
+162335ee132a: Download complete
+72935cd83dc8: Download complete
+6b59a28fa201: Pull complete
+d0008f5362ca: Download complete
+571e3b814d77: Download complete
+f3ab37d81e2b: Download complete
+4f95e0badb1a: Download complete
+d6b7506f835a: Download complete
+f7c97b46d110: Pull complete
+5bc0874055d4: Pull complete
+9a448603d914: Pull complete
+571e3b814d77: Pull complete
+007b10dec016: Download complete
+c7cdcbd8ef98: Download complete
+a3b42a0dfc50: Pull complete
+677189f5aa38: Download complete
+5d39c4eff238: Download complete
+63fa129a3531: Download complete
+32333c7bf7d0: Pull complete
+4f95e0badb1a: Pull complete
+4f4fb700ef54: Pull complete
+38653a409fe2: Pull complete
+142d696689e7: Pull complete
+dcad02b46b4e: Pull complete
+27a97a37930c: Pull complete
+579288647e02: Pull complete
+401d573ba511: Pull complete
+162335ee132a: Pull complete
+3c85b94ad7ea: Download complete
+45cae025c634: Pull complete
+eb26bb8d56e7: Pull complete
+e71c3fcf1624: Pull complete
+8863dfea5b9f: Pull complete
+b67a49c2cf48: Pull complete
+f3ab37d81e2b: Pull complete
+677189f5aa38: Pull complete
+f63624fbf911: Pull complete
+f3213cc5f7c6: Pull complete
+fe71f046cc47: Pull complete
+011bf6d0c5aa: Pull complete
+e358ef03f2d2: Pull complete
+63fa129a3531: Pull complete
+630aecade5b0: Pull complete
+5d39c4eff238: Pull complete
+3c85b94ad7ea: Pull complete
+bdf8841cc16a: Pull complete
+cc84a25bda7c: Pull complete
+49285d4fee91: Pull complete
+de9821b612b1: Pull complete
+c7cdcbd8ef98: Pull complete
+14fae40292b7: Pull complete
+c0f2899e0c9c: Pull complete
+52c1112be46f: Pull complete
+2753737b61bd: Pull complete
+266f324cf54e: Pull complete
+e8041d717c73: Pull complete
+dcd8dfc006e2: Pull complete
+007b10dec016: Pull complete
+d0008f5362ca: Pull complete
+b3366f124db2: Pull complete
+bbcf1a10a375: Pull complete
+e02a640e51b2: Pull complete
+0c1b04f5a4b6: Pull complete
+eb8b9324bf72: Pull complete
+2773bd91bfeb: Pull complete
+2ed527323906: Pull complete
+15c169661194: Pull complete
+72935cd83dc8: Pull complete
+d6b7506f835a: Pull complete
+Digest: sha256:5a18045547bbb00e814ff07b7780e844bc28dc4a5f26998713de6fa61c22c041
+Status: Downloaded newer image for ghcr.io/coollabsio/coolify:4.0.0-beta.460
+ghcr.io/coollabsio/coolify:4.0.0-beta.460
+[2026-01-06 08:47:19] Successfully pulled ghcr.io/coollabsio/coolify:4.0.0-beta.460
+[2026-01-06 08:47:19] Pulling image: ghcr.io/coollabsio/coolify-realtime:1.0.10
+1.0.10: Pulling from coollabsio/coolify-realtime
+74312f6535be: Pulling fs layer
+9fda8d8052c6: Pulling fs layer
+9b878c780577: Pulling fs layer
+8c5d9a142622: Pulling fs layer
+ec2c8699950e: Pulling fs layer
+6fa7c93313c5: Pulling fs layer
+6574fa545208: Pulling fs layer
+9d78f986cf6a: Pulling fs layer
+63b6eba3ab33: Pulling fs layer
+d5e7faa2be4b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cb6c26bb4b9d: Pulling fs layer
+95057fe9aa16: Pulling fs layer
+a8a04a5c67bb: Pulling fs layer
+fa621486c59a: Pulling fs layer
+4f4fb700ef54: Already exists
+6fa7c93313c5: Download complete
+d5e7faa2be4b: Download complete
+cb6c26bb4b9d: Download complete
+a8a04a5c67bb: Download complete
+6574fa545208: Download complete
+9d78f986cf6a: Download complete
+9fda8d8052c6: Download complete
+8c5d9a142622: Download complete
+95057fe9aa16: Download complete
+fa621486c59a: Download complete
+9fda8d8052c6: Pull complete
+9b878c780577: Download complete
+74312f6535be: Download complete
+ec2c8699950e: Download complete
+ec2c8699950e: Pull complete
+6574fa545208: Pull complete
+9d78f986cf6a: Pull complete
+95057fe9aa16: Pull complete
+63b6eba3ab33: Download complete
+4f4fb700ef54: Pull complete
+d5e7faa2be4b: Pull complete
+8c5d9a142622: Pull complete
+a8a04a5c67bb: Pull complete
+63b6eba3ab33: Pull complete
+9b878c780577: Pull complete
+6fa7c93313c5: Pull complete
+cb6c26bb4b9d: Pull complete
+fa621486c59a: Pull complete
+74312f6535be: Pull complete
+Digest: sha256:e0dbe1b70b651f81c5a70c4bab9e345813306c5454b5b95c9c028d3a63b9a5b8
+Status: Downloaded newer image for ghcr.io/coollabsio/coolify-realtime:1.0.10
+ghcr.io/coollabsio/coolify-realtime:1.0.10
+[2026-01-06 08:47:27] Successfully pulled ghcr.io/coollabsio/coolify-realtime:1.0.10
+[2026-01-06 08:47:27] Pulling image: postgres:15-alpine
+15-alpine: Pulling from library/postgres
+f6b4fb944634: Pulling fs layer
+0f8e82cbf479: Pulling fs layer
+a308b59dab60: Pulling fs layer
+f3e987bd8221: Pulling fs layer
+b2a13a73d9cb: Pulling fs layer
+8434d03de169: Pulling fs layer
+fa5a3be8a870: Pulling fs layer
+c57f3c2bed5c: Pulling fs layer
+c3a375108f52: Pulling fs layer
+1dca5639197a: Pulling fs layer
+261afba4032a: Pulling fs layer
+dfaf206240a2: Download complete
+9ec992a2afca: Download complete
+f3e987bd8221: Download complete
+0f8e82cbf479: Download complete
+a308b59dab60: Download complete
+261afba4032a: Download complete
+b2a13a73d9cb: Download complete
+8434d03de169: Download complete
+fa5a3be8a870: Download complete
+c57f3c2bed5c: Download complete
+1dca5639197a: Download complete
+f6b4fb944634: Download complete
+8434d03de169: Pull complete
+f6b4fb944634: Pull complete
+261afba4032a: Pull complete
+fa5a3be8a870: Pull complete
+c57f3c2bed5c: Pull complete
+c3a375108f52: Download complete
+1dca5639197a: Pull complete
+c3a375108f52: Pull complete
+f3e987bd8221: Pull complete
+0f8e82cbf479: Pull complete
+a308b59dab60: Pull complete
+b2a13a73d9cb: Pull complete
+Digest: sha256:b3968e348b48f1198cc6de6611d055dbad91cd561b7990c406c3fc28d7095b21
+Status: Downloaded newer image for postgres:15-alpine
+docker.io/library/postgres:15-alpine
+[2026-01-06 08:47:33] Successfully pulled postgres:15-alpine
+[2026-01-06 08:47:33] Pulling image: redis:7-alpine
+7-alpine: Pulling from library/redis
+a4cd490265be: Pulling fs layer
+cda2dfd82503: Pulling fs layer
+ea7069ec8986: Pulling fs layer
+e43997775f51: Pulling fs layer
+b3c1bc2ae482: Pulling fs layer
+f644b71be12e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+2f459f3b393e: Download complete
+e43997775f51: Download complete
+cda2dfd82503: Download complete
+a4cd490265be: Download complete
+ea7069ec8986: Download complete
+dcb2e590091c: Download complete
+f644b71be12e: Download complete
+f644b71be12e: Pull complete
+a4cd490265be: Pull complete
+ea7069ec8986: Pull complete
+b3c1bc2ae482: Download complete
+4f4fb700ef54: Pull complete
+e43997775f51: Pull complete
+cda2dfd82503: Pull complete
+b3c1bc2ae482: Pull complete
+Digest: sha256:ee64a64eaab618d88051c3ade8f6352d11531fcf79d9a4818b9b183d8c1d18ba
+Status: Downloaded newer image for redis:7-alpine
+docker.io/library/redis:7-alpine
+[2026-01-06 08:47:36] Successfully pulled redis:7-alpine
+[2026-01-06 08:47:36] All images pulled successfully
+
+============================================================
+[2026-01-06 08:47:36] Step 4/6: Stopping and restarting containers
+============================================================
+[2026-01-06 08:47:36] Starting container restart sequence (detached)...
+[2026-01-06 08:47:36] Container coolify not found (skipping)
+[2026-01-06 08:47:36] Container coolify-db not found (skipping)
+[2026-01-06 08:47:36] Container coolify-redis not found (skipping)
+[2026-01-06 08:47:36] Container coolify-realtime not found (skipping)
+[2026-01-06 08:47:36] Container cleanup complete
+
+============================================================
+[2026-01-06 08:47:36] Step 5/6: Starting new containers
+============================================================
+[2026-01-06 08:47:36] Using standard docker-compose configuration
+[2026-01-06 08:47:36] Running docker compose up...
+ Volume "coolify-db"  Creating
+ Volume "coolify-db"  Created
+ Volume "coolify-redis"  Creating
+ Volume "coolify-redis"  Created
+ Container coolify-realtime  Creating
+ Container coolify-db  Creating
+ Container coolify-redis  Creating
+ Container coolify-realtime  Created
+ Container coolify-redis  Created
+ Container coolify-db  Created
+ Container coolify  Creating
+ Container coolify  Created
+ Container coolify-realtime  Starting
+ Container coolify-db  Starting
+ Container coolify-redis  Starting
+ Container coolify-redis  Started
+ Container coolify-realtime  Started
+ Container coolify-db  Started
+ Container coolify-db  Waiting
+ Container coolify-redis  Waiting
+ Container coolify-realtime  Waiting
+[2026-01-06 08:47:38] Container restart sequence started in background (PID: 4258)
+ Container coolify-redis  Healthy
+ Container coolify-realtime  Healthy
+ Container coolify-db  Healthy
+ Container coolify  Starting
+ Container coolify  Started
+ Container coolify-realtime  Waiting
+ Container coolify  Waiting
+ Container coolify-db  Waiting
+ Container coolify-redis  Waiting
+ Container coolify-db  Healthy
+ Container coolify-redis  Healthy
+ Container coolify-realtime  Healthy
+ Container coolify  Healthy
+[2026-01-06 08:47:47] Docker compose up completed
+
+============================================================
+[2026-01-06 08:47:47] Step 6/6: Upgrade complete
+============================================================
+[2026-01-06 08:47:47] Coolify upgrade completed successfully
+[2026-01-06 08:47:47] Version: 4.0.0-beta.460
+
+============================================================
+Upgrade completed: 2026-01-06 08:47:47
+============================================================
+[2026-01-06 08:47:57] Status file cleaned up

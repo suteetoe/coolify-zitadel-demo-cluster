@@ -1,0 +1,66 @@
+logging {
+  level = "info"
+  format = "logfmt"
+}
+
+// Internal Alloy metrics
+prometheus.exporter.self "alloy_check" {
+}
+
+prometheus.scrape "alloy" {
+  targets    = prometheus.exporter.self.alloy_check.targets
+  forward_to = [prometheus.remote_write.default.receiver]
+}
+
+// Scrape configs for Exporters
+prometheus.scrape "exporters" {
+  targets = [
+    {__address__ = "redis-exporter:9121", service = "redis"},
+    {__address__ = "postgres-exporter:9187", service = "postgres"},
+    {__address__ = "zitadel:8081", service = "zitadel"}, // Blindly attempting to scrape, might need auth/path check
+  ]
+  metrics_path = "/metrics"
+  forward_to   = [prometheus.remote_write.default.receiver]
+}
+
+// Docker Service Discovery
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+// Define a relabeling rule to create a service name from the container name.
+discovery.relabel "logs_integrations_docker" {
+      targets = []
+
+      rule {
+          source_labels = ["__meta_docker_container_name"]
+          regex = "/(.*)"
+          target_label = "container"
+      }
+
+     rule {
+        target_label = "instance"
+        replacement  = constants.hostname
+    }
+}
+
+// Logs scraping from Docker
+loki.source.docker "docker_logs" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.docker.containers.targets
+  forward_to = [loki.write.default.receiver]
+  relabel_rules = discovery.relabel.logs_integrations_docker.rules
+}
+
+// Outputs
+prometheus.remote_write "default" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
